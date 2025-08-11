@@ -46,6 +46,8 @@ static int isvalidArgument(int argc, char **argv)
     return 0;
 }
 
+//7,8,27,100,11,46,2,53,0
+
 template <typename Container>
 static void fordJohnsonSort(Container &container) 
 {
@@ -54,7 +56,7 @@ static void fordJohnsonSort(Container &container)
     if (container.size() <= 1)
         return;
 
-    // Gestion de l'element impair
+    // Gestion de l'element impair 0
     bool odd = (container.size() % 2 != 0);
     int straggler = 0;
     if (odd) 
@@ -63,7 +65,7 @@ static void fordJohnsonSort(Container &container)
         container.pop_back();
     }
 
-    // Creation des paires
+    // Creation des paires [7, 8][27, 100][11, 46][2, 53]
     std::vector<Pair> pairs;
     for (size_t i = 0; i < container.size(); i += 2) 
     {
@@ -75,14 +77,13 @@ static void fordJohnsonSort(Container &container)
             pairs.push_back(std::make_pair(a, b));
     }
 
-    // Premier element (max) dans firsts, second dans pend
+    // Premier element (max) dans firsts, second dans pend [8, 100, 46, 53]
     Container firsts;
     for (size_t i = 0; i < pairs.size(); i++)
         firsts.push_back(pairs[i].first);
 
-    fordJohnsonSort(firsts);
+    fordJohnsonSort(firsts); // firsts = [8, 46, 53, 100]
 
-    // Reconstruction de pend : les seconds elements des paires dans l'ordre des firsts tries
     Container pend;
     for (typename Container::iterator it = firsts.begin(); it != firsts.end(); it++) 
     {
@@ -96,9 +97,9 @@ static void fordJohnsonSort(Container &container)
                 break;
             }
         }
-    }
+    } // pend = [7, 11, 2, 27]
 
-    // Construction de la main_chain
+    // Construction de la main_chain [7, 8, 46, 53, 100]
     Container main_chain;
     if (!pend.empty())
         main_chain.push_back(pend[0]);
@@ -120,7 +121,7 @@ static void fordJohnsonSort(Container &container)
                 break;
             jacob.push_back(next);
         }
-
+        // jacob = [0, 1, 3]
         // Construction de la sequence d'insertion
         std::vector<size_t> sequence;
         for (size_t i = 1; i < jacob.size(); i++) 
